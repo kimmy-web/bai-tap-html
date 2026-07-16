@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Diệu Kỳ - Kids English Academy</title>
+    <!-- Google Font Nunito for a friendly, child-appropriate look -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-light: #a29bfe;
+            --primary-bg: #f3f0ff;
+            --secondary: #00cec9;
+            --success: #2ecc71;
+            --success-light: #d4f8e3;
+            --danger: #ff7675;
+            --danger-light: #ffeaea;
+            --warning: #f1c40f;
+            --warning-light: #fef9e7;
+            --bg-color: #f7f9fc;
+            --card-shadow: 0 12px 24px rgba(108, 92, 231, 0.1);
+            --font-family: 'Nunito', system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4ecf7 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: #2d3436;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid #ffffff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Confetti Canvas Overlay */
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* HEADER AREA */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .logo-area {
+            display: inline-block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 2px 2px 0px rgba(162, 155, 254, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .logo-sub {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* DASHBOARD - HOME SCREEN */
+        .dashboard-screen {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .welcome-card {
+            background: var(--primary-bg);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 2px dashed var(--primary-light);
+        }
+
+        .welcome-card h2 {
+            color: var(--primary);
+            font-size: 22px;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .welcome-card p {
+            font-size: 14px;
+            color: #57606f;
+            line-height: 1.5;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 481px) {
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .menu-btn {
+            background: #ffffff;
+            border: 3px solid #e4ecf7;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-light);
+            box-shadow: 0 8px 16px rgba(108, 92, 231, 0.15);
+        }
+
+        .menu-btn .icon {
+            font-size: 44px;
+            background: var(--primary-bg);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-btn:hover .icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .menu-btn.vocab .icon {
+            background: #e3fafc;
+        }
+
+        .menu-btn.grammar .icon {
+            background: #fff9db;
+        }
+
+        .menu-btn h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #2d3436;
+        }
+
+        .menu-btn p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* GAME HEADS-UP DISPLAY (HUD) */
+        .hud {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            background: var(--bg-color);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .hud-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hud-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+        }
+
+        .home-icon-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .home-icon-btn:hover {
+            background: #dfe4ea;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e4ecf7;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .tag.normal {
+            background: #e3fafc;
+            color: #0c8599;
+        }
+
+        .tag.review {
+            background: #fff9db;
+            color: #f08c00;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* QUESTION CARDS */
+        .question-container {
+            display: none; /* Controlled via JS */
+            animation: slideIn 0.35s ease;
+        }
+
+        .question-card {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .card-main-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2d3436;
+            margin-bottom: 15px;
+        }
+
+        /* VOCABULARY: SCRAMBLE INTERFACE */
+        .vocab-meaning {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .vocab-pronunciation-hint {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Spelling Slots */
+        .spelling-slots {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            min-height: 52px;
+        }
+
+        .slot {
+            width: 44px;
+            height: 48px;
+            border-bottom: 3px solid #ced6e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--primary);
+        }
+
+        .slot.filled {
+            border: 2px solid var(--primary-light);
+            border-radius: 10px;
+            background-color: var(--primary-bg);
+            box-shadow: 0 4px 6px rgba(108, 92, 231, 0.15);
+            animation: popIn 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Letter Pool */
+        .letter-pool {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--bg-color);
+            padding: 16px;
+            border-radius: 16px;
+            border: 2px dashed #dfe4ea;
+        }
+
+        .letter-tile {
+            width: 46px;
+            height: 46px;
+            background-color: #ffffff;
+            border: 2px solid #ced6e0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 0px #ced6e0;
+            transition: all 0.15s ease;
+        }
+
+        .letter-tile:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0px #ced6e0;
+        }
+
+        .letter-tile.used {
+            opacity: 0.2;
+            pointer-events: none;
+            transform: scale(0.9);
+            box-shadow: none;
+        }
+
+        /* GRAMMAR: MULTIPLE CHOICE INTERFACE */
+        .grammar-sentence-box {
+            background-color: var(--primary-bg);
+            padding: 24px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #ebdfff;
+        }
+
+        .grammar-sentence {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.5;
+            color: #2d3436;
+        }
+
+        .grammar-sentence span.blank-space {
+            color: var(--primary);
+            border-bottom: 3px dashed var(--primary);
+            padding: 0 12px;
+            font-weight: 900;
+            display: inline-block;
+            min-width: 60px;
+        }
+
+        .grammar-translation {
+            font-size: 14px;
+            color: #57606f;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 481px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-card {
+            background-color: #ffffff;
+            border: 3px solid #e4ecf7;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .option-card:hover:not(.disabled) {
+            transform: translateY(-3px);
+            border-color: var(--primary-light);
+            box-shadow: 0 8px 12px rgba(108, 92, 231, 0.08);
+        }
+
+        .option-badge {
+            width: 32px;
+            height: 32px;
+            background-color: #f1f2f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        /* Option Feedback States */
+        .option-card.correct {
+            border-color: var(--success) !important;
+            background-color: var(--success-light) !important;
+            color: #1b5e20 !important;
+        }
+
+        .option-card.correct .option-badge {
+            background-color: var(--success) !important;
+            color: #ffffff !important;
+        }
+
+        .option-card.wrong {
+            border-color: var(--danger) !important;
+            background-color: var(--danger-light) !important;
+            color: #b71c1c !important;
+        }
+
+        .option-card.wrong .option-badge {
+            background-color: var(--danger) !important;
+            color: #ffffff !important;
+        }
+
+        .option-card.disabled {
+            pointer-events: none;
+        }
+
+        /* FEEDBACK CARD / BANNER OVERLAY */
+        .feedback-overlay {
+            display: none;
+            padding: 16px;
+            border-radius: 16px;
+            margin-top: 15px;
+            animation: slideInUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            text-align: center;
+        }
+
+        .feedback-overlay.correct-banner {
+            background-color: var(--success-light);
+            border: 2px solid var(--success);
+            color: #1b5e20;
+        }
+
+        .feedback-overlay.wrong-banner {
+            background-color: var(--danger-light);
+            border: 2px solid var(--danger);
+            color: #b71c1c;
+        }
+
+        .feedback-title {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .feedback-text {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* SPEECH CONTROL BUTTONS */
+        .btn-sound {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(108, 92, 231, 0.2);
+            transition: all 0.2s;
+        }
+
+        .btn-sound:hover {
+            background: #5b4bc4;
+            transform: scale(1.05);
+        }
+
+        /* GENERAL CONTROLS */
+        .control-panel {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 0px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 0px #5b4bc4;
+        }
+
+        .btn-primary:active {
+            box-shadow: 0 1px 0px #5b4bc4;
+        }
+
+        .btn-secondary {
+            background: #f1f2f6;
+            color: #57606f;
+            box-shadow: 0 4px 0px #ced6e0;
+        }
+
+        .btn-secondary:active {
+            box-shadow: 0 1px 0px #ced6e0;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #2ecc71);
+            color: white;
+            box-shadow: 0 4px 0px #27ae60;
+        }
+
+        .btn-success:active {
+            box-shadow: 0 1px 0px #27ae60;
+        }
+
+        /* VICTORY/SUMMARY SCREEN */
+        .victory-screen {
+            display: none;
+            text-align: center;
+            animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+            padding: 20px 10px;
+        }
+
+        .victory-trophy {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounceIn 1s ease;
+            display: inline-block;
+        }
+
+        .victory-screen h2 {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .victory-screen p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .stats-box {
+            background-color: var(--bg-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 2px dashed var(--primary-light);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .stat-val {
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        /* KEYBOARD HINT FOOTER */
+        .keyboard-hint {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* MODALS & NOTIFICATIONS */
+        .review-transition-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(47, 53, 66, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .review-modal {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+            border: 5px solid var(--warning);
+        }
+
+        .review-modal-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .review-modal h3 {
+            font-size: 22px;
+            font-weight: 900;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+
+        .review-modal p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px); }
+            30%, 60%, 90% { transform: translateX(8px); }
+        }
+
+        .shake-element {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 0.9; }
+            70% { transform: scale(0.9); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="game-container">
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo-area" onclick="goHome()">
+                <div class="logo-text">✨ English Kids Academy 🚀</div>
+                <div class="logo-sub">Học Tiếng Anh Diệu Kỳ</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD (MAIN MENU) -->
+        <div id="dashboard" class="dashboard-screen">
+            <div class="welcome-card">
+                <h2>Xin chào, Nhà Thông Thái Nhỏ! 👋</h2>
+                <p>Học từ vựng và ngữ pháp tiếng Anh thật dễ dàng và thú vị. Chọn một phần chơi dưới đây và khám phá thế giới từ vựng diệu kỳ ngay nhé!</p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-btn vocab" onclick="startGame('vocab')">
+                    <div class="icon">🍎</div>
+                    <h3>1. Học Từ Vựng</h3>
+                    <p>Tháng, Ngày & Môn học</p>
+                </div>
+                <div class="menu-btn grammar" onclick="startGame('grammar')">
+                    <div class="icon">✍️</div>
+                    <h3>2. Luyện Ngữ Pháp</h3>
+                    <p>Điền vào chỗ trống trắc nghiệm</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLAY ZONE -->
+        <div id="play-zone" style="display: none;">
+            
+            <!-- HUD -->
+            <div class="hud">
+                <div class="hud-left">
+                    <button class="home-icon-btn" onclick="goHome()" title="Quay lại trang chủ">🏠</button>
+                    <span id="current-mode-label">Học Từ Vựng</span>
+                </div>
+                <span id="review-tag" class="tag normal">Lượt chơi chính</span>
+                <div class="hud-right">
+                    <span>Điểm: </span>
+                    <strong id="hud-score">0</strong>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-container">
+                <div id="progress-fill" class="progress-bar-fill"></div>
+            </div>
+
+            <!-- VOCAB SECTION -->
+            <div id="vocab-section" class="question-container">
+                <div class="question-card">
+                    <span class="tag normal" id="vocab-category-tag">Từ Vựng</span>
+                    <div class="vocab-meaning" id="vocab-meaning">Tháng 1</div>
+                    <div class="vocab-pronunciation-hint" id="vocab-pron-hint">Cách đọc: /'dʒænjuəri/</div>
+
+                    <!-- Answer Slots (Target Slots) -->
+                    <div class="spelling-slots" id="spelling-slots"></div>
+
+                    <!-- Letters Selection Pool -->
+                    <div class="letter-pool" id="letter-pool"></div>
+                </div>
+
+                <div class="control-panel">
+                    <button class="btn btn-secondary" onclick="clearSpellInput()">Xóa hết 🧹</button>
+                    <button class="btn btn-secondary" id="hint-btn" onclick="useHint()">Gợi ý 💡</button>
+                    <button class="btn btn-primary" onclick="submitSpellAnswer()">Kiểm tra 🚀</button>
+                </div>
+                <div class="keyboard-hint">💡 Mẹo: Bạn có thể gõ trực tiếp phím chữ từ bàn phím máy tính để ghép chữ!</div>
+            </div>
+
+            <!-- GRAMMAR SECTION -->
+            <div id="grammar-section" class="question-container">
+                <div class="question-card">
+                    <div class="tag normal">Điền vào chỗ trống</div>
+                    
+                    <div class="grammar-sentence-box">
+                        <div class="grammar-sentence" id="grammar-sentence">
+                            My brother <span class="blank-space">____</span> a doctor.
+                        </div>
+                        <div class="grammar-translation" id="grammar-translation">
+                            Anh trai tôi là một bác sĩ.
+                        </div>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="options-grid" id="options-grid"></div>
+                </div>
+            </div>
+
+            <!-- FEEDBACK AREA (FOR BOTH MODES) -->
+            <div id="feedback-panel" class="feedback-overlay">
+                <div class="feedback-title" id="feedback-title">Chính xác! 🎉</div>
+                <div class="feedback-text" id="feedback-text">Excellent job!</div>
+                <div id="pronounce-control" style="margin-bottom: 12px; display: none;">
+                    <button class="btn-sound" id="btn-pronounce">
+                        🔊 Nghe phát âm
+                    </button>
+                </div>
+                <button class="btn btn-success" id="btn-next" onclick="nextQuestion()" style="margin: 0 auto; max-width: 200px;">
+                    Tiếp tục ➡️
+                </button>
+            </div>
+
+        </div>
+
+        <!-- VICTORY ZONE -->
+        <div id="victory-zone" class="victory-screen">
+            <div class="victory-trophy">🏆</div>
+            <h2 id="victory-title">Cực Kỳ Xuất Sắc!</h2>
+            <p id="victory-desc">Bạn đã xuất sắc vượt qua toàn bộ các câu hỏi bằng nỗ lực tuyệt vời! Trí tuệ của bạn thật đáng khâm phục.</p>
+            
+            <div class="stats-box">
+                <div class="stat-row">
+                    <span>Độ chính xác lượt đầu:</span>
+                    <span class="stat-val" id="stat-accuracy">100%</span>
+                </div>
+                <div class="stat-row">
+                    <span>Số câu đúng ngay:</span>
+                    <span class="stat-val" id="stat-correct">0 / 0</span>
+                </div>
+                <div class="stat-row">
+                    <span>Số câu cần sửa sai:</span>
+                    <span class="stat-val" id="stat-reviews">0</span>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <button class="btn btn-secondary" onclick="goHome()">🏠 Trang chủ</button>
+                <button class="btn btn-primary" onclick="restartCurrentGame()">🔄 Chơi lại</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL REVIEW TRANSITION -->
+    <div class="review-transition-overlay" id="review-modal-overlay">
+        <div class="review-modal">
+            <div class="review-modal-icon">🔄</div>
+            <h3>Khởi Động Lượt Ôn Tập!</h3>
+            <p>Tuyệt vời! Bạn đã hoàn thành tất cả các câu hỏi của vòng đầu tiên. Bây giờ, chúng ta sẽ ôn tập lại những câu bạn chưa làm đúng nhé. Việc này giúp bạn ghi nhớ siêu sâu!</p>
+            <button class="btn btn-success" onclick="closeReviewModal()" style="width: 100%;">Bắt đầu ngay thôi! 💪</button>
+        </div>
+    </div>
+
+    <script>
+        // --- SOUND EFFECTS (Web Audio API) ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playAudioTone(type) {
+            try {
+                if (!audioCtx) audioCtx = new AudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                    osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.3); // C6
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.5);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                } else if (type === 'complete') {
+                    osc.type = 'sine';
+                    const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, i) => {
+                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.08);
+                    });
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.8);
+                }
+            } catch (e) {
+                console.log('Không thể phát âm thanh', e);
+            }
+        }
+
+        // --- NATIVE TEXT TO SPEECH (TTS) ---
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Stop anything playing
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                const voices = window.speechSynthesis.getVoices();
+                // Select a standard English speaker
+                const bestVoice = voices.find(v => v.lang.startsWith('en-US') || v.lang.startsWith('en-GB'));
+                if (bestVoice) {
+                    utterance.voice = bestVoice;
+                }
+                utterance.rate = 0.9; // Kids standard friendly rate
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+        
+        // Ensure voices load
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {};
+        }
+
+        // --- CONFETTI LAUNCHER ---
+        function launchConfettiEffect() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            
+            let particles = [];
+            const colors = ['#6c5ce7', '#00cec9', '#ff7675', '#f1c40f', '#2ecc71', '#fd79a8'];
+            
+            for(let i = 0; i < 70; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2 + (Math.random() - 0.5) * 100,
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: (Math.random() - 0.8) * 15 - 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    radius: Math.random() * 6 + 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 12
+                });
+            }
+            
+            function runAnimation() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let isAlive = false;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.4; // gravity
+                    p.vx *= 0.97; // friction
+                    p.rotation += p.rotationSpeed;
+                    
+                    if (p.y < canvas.height && p.x >= 0 && p.x <= canvas.width) {
+                        isAlive = true;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation * Math.PI / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.radius, -p.radius, p.radius * 2, p.radius * 2);
+                        ctx.restore();
+                    }
+                });
+                if (isAlive) {
+                    requestAnimationFrame(runAnimation);
+                }
+            }
+            runAnimation();
+        }
+
+        // --- DATABASES ---
+        const vocabQuestionsList = [
+            // Months
+            { english: "January", vietnamese: "Tháng 1", category: "📅 THÁNG TRONG NĂM", hint: "Jan", pron: "/'dʒænjuəri/" },
+            { english: "February", vietnamese: "Tháng 2", category: "📅 THÁNG TRONG NĂM", hint: "Feb", pron: "/'februəri/" },
+            { english: "March", vietnamese: "Tháng 3", category: "📅 THÁNG TRONG NĂM", hint: "Mar", pron: "/mɑːtʃ/" },
+            { english: "April", vietnamese: "Tháng 4", category: "📅 THÁNG TRONG NĂM", hint: "Apr", pron: "/'eiprəl/" },
+            { english: "May", vietnamese: "Tháng 5", category: "📅 THÁNG TRONG NĂM", hint: "May", pron: "/mei/" },
+            { english: "June", vietnamese: "Tháng 6", category: "📅 THÁNG TRONG NĂM", hint: "Jun", pron: "/dʒuːn/" },
+            { english: "July", vietnamese: "Tháng 7", category: "📅 THÁNG TRONG NĂM", hint: "Jul", pron: "/dʒu'lai/" },
+            { english: "August", vietnamese: "Tháng 8", category: "📅 THÁNG TRONG NĂM", hint: "Aug", pron: "/ɔː'gʌst/" },
+            { english: "September", vietnamese: "Tháng 9", category: "📅 THÁNG TRONG NĂM", hint: "Sep", pron: "/sep'tembə/" },
+            { english: "October", vietnamese: "Tháng 10", category: "📅 THÁNG TRONG NĂM", hint: "Oct", pron: "/ɒk'təʊbə/" },
+            { english: "November", vietnamese: "Tháng 11", category: "📅 THÁNG TRONG NĂM", hint: "Nov", pron: "/nəʊ'vembə/" },
+            { english: "December", vietnamese: "Tháng 12", category: "📅 THÁNG TRONG NĂM", hint: "Dec", pron: "/di'sembə/" },
+            
+            // Days of the Week
+            { english: "Monday", vietnamese: "Thứ Hai", category: "📆 NGÀY TRONG TUẦN", hint: "Thứ 2", pron: "/'mʌndi/" },
+            { english: "Tuesday", vietnamese: "Thứ Ba", category: "📆 NGÀY TRONG TUẦN", hint: "Thứ 3", pron: "/'tjuːzdi/" },
+            { english: "Wednesday", vietnamese: "Thứ Tư", category: "📆 NGÀY TRONG TUẦN", hint: "Thứ 4", pron: "/'wenzdi/" },
+            { english: "Thursday", vietnamese: "Thứ Năm", category: "📆 NGÀY TRONG TUẦN", hint: "Thứ 5", pron: "/'θɜːzdi/" },
+            { english: "Friday", vietnamese: "Thứ Sáu", category: "📆 NGÀY TRONG TUẦN", hint: "Thứ 6", pron: "/'fraidi/" },
+            { english: "Saturday", vietnamese: "Thứ Bảy", category: "📆 NGÀY TRONG TUẦN", hint: "Thứ 7", pron: "/'sætədi/" },
+            { english: "Sunday", vietnamese: "Chủ Nhật", category: "📆 NGÀY TRONG TUẦN", hint: "CN", pron: "/'sʌndi/" },
+
+            // School Subjects
+            { english: "Mathematics", vietnamese: "Toán học", category: "📐 MÔN HỌC", hint: "Maths", pron: "/,mæθə'mætɪks/" },
+            { english: "Physics", vietnamese: "Vật lý", category: "⚡ MÔN HỌC", hint: "Môn Lý", pron: "/'fiziks/" },
+            { english: "Chemistry", vietnamese: "Hóa học", category: "🧪 MÔN HỌC", hint: "Môn Hóa", pron: "/'kemistri/" },
+            { english: "Biology", vietnamese: "Sinh học", category: "🧬 MÔN HỌC", hint: "Môn Sinh", pron: "/bai'ɒlədʒi/" },
+            { english: "Science", vietnamese: "Khoa học", category: "🔬 MÔN HỌC", hint: "Môn Khoa học", pron: "/'saiəns/" },
+            { english: "Literature", vietnamese: "Văn học", category: "📚 MÔN HỌC", hint: "Môn Văn", pron: "/'litrətʃə/" },
+            { english: "History", vietnamese: "Lịch sử", category: "⏳ MÔN HỌC", hint: "Môn Sử", pron: "/'histri/" },
+            { english: "Geography", vietnamese: "Địa lý", category: "🌍 MÔN HỌC", hint: "Môn Địa", pron: "/dʒi'ɒgrəfi/" },
+            { english: "English", vietnamese: "Tiếng Anh", category: "🗣️ MÔN HỌC", hint: "English subject", pron: "/'iŋgliʃ/" },
+            { english: "Art", vietnamese: "Mỹ thuật", category: "🎨 MÔN HỌC", hint: "Môn Vẽ", pron: "/ɑːt/" },
+            { english: "Music", vietnamese: "Âm nhạc", category: "🎵 MÔN HỌC", hint: "Môn Nhạc", pron: "/'mjuːzik/" }
+        ];
+
+        const grammarQuestionsList = [
+            // Verb To Be
+            { sentence: "My brother ________ a doctor.", options: ["is", "am", "are", "be"], correct: "is", translation: "Anh trai tôi là một bác sĩ." },
+            { sentence: "They ________ from Japan.", options: ["are", "is", "am", "be"], correct: "are", translation: "Họ đến từ Nhật Bản." },
+            { sentence: "It ________ very cold today.", options: ["is", "are", "am", "be"], correct: "is", translation: "Hôm nay trời rất lạnh." },
+            { sentence: "I ________ hungry.", options: ["am", "is", "are", "be"], correct: "am", translation: "Tôi đang đói." },
+            { sentence: "She ________ my sister.", options: ["is", "are", "am", "be"], correct: "is", translation: "Cô ấy là chị/em gái tôi." },
+            { sentence: "You ________ late for class.", options: ["are", "is", "am", "be"], correct: "are", translation: "Bạn bị trễ học rồi." },
+            { sentence: "The dogs ________ in the yard.", options: ["are", "is", "am", "be"], correct: "are", translation: "Những con chó đang ở trong sân." },
+            { sentence: "We ________ best friends.", options: ["are", "is", "am", "be"], correct: "are", translation: "Chúng tôi là bạn thân nhất." },
+            { sentence: "The car ________ blue.", options: ["is", "are", "am", "be"], correct: "is", translation: "Chiếc xe hơi màu xanh dương." },
+            { sentence: "My house ________ near the school.", options: ["is", "are", "am", "be"], correct: "is", translation: "Nhà tôi ở gần trường học." },
+            { sentence: "I ________ a good swimmer.", options: ["am", "is", "are", "be"], correct: "am", translation: "Tôi là một người bơi giỏi." },
+            { sentence: "He ________ very tall.", options: ["is", "are", "am", "be"], correct: "is", translation: "Cậu ấy rất cao." },
+            { sentence: "The flowers ________ beautiful.", options: ["are", "is", "am", "be"], correct: "are", translation: "Những bông hoa thật đẹp." },
+            { sentence: "My friends ________ at the party.", options: ["are", "is", "am", "be"], correct: "are", translation: "Bạn bè của tôi đang ở bữa tiệc." },
+            { sentence: "This ________ my phone.", options: ["is", "are", "am", "be"], correct: "is", translation: "Đây là điện thoại của tôi." },
+
+            // Object Pronouns
+            { sentence: "The teacher always gives ____ homework. (the students)", options: ["me", "them", "you", "us"], correct: "them", translation: "Giáo viên luôn giao bài tập về nhà cho học sinh." },
+            { sentence: "I am reading the book to ____. (my little sister)", options: ["her", "us", "him", "me"], correct: "her", translation: "Tôi đang đọc sách cho em gái của tôi nghe." },
+            { sentence: "The boys are riding ____. (their bikes)", options: ["it", "them", "her", "us"], correct: "them", translation: "Các cậu bé đang đi xe đạp của họ." },
+            { sentence: "My father is writing a letter to ____. (John)", options: ["me", "her", "him", "them"], correct: "him", translation: "Bố tôi đang viết một lá thư gửi cho John." },
+            { sentence: "I don't know ____. (the answer)", options: ["she", "her", "it", "they"], correct: "it", translation: "Tôi không biết câu trả lời." },
+            { sentence: "Sally is going to see ____. (Anne)", options: ["her", "him", "me", "us"], correct: "her", translation: "Sally chuẩn bị đi gặp Anne." },
+            { sentence: "Open ____, please. (the window)", options: ["it", "them", "us", "her"], correct: "it", translation: "Làm ơn hãy mở cửa sổ ra." },
+            { sentence: "Can you tell ____ the way to the airport, please? (the people)", options: ["you", "them", "us", "him"], correct: "them", translation: "Bạn có thể chỉ đường đến sân bay cho mọi người được không?" },
+            { sentence: "The books are for ____. (Peter)", options: ["him", "her", "you", "them"], correct: "him", translation: "Những quyển sách này dành cho Peter." },
+            { sentence: "Can you help ____, please? (my sister and me)", options: ["her", "me", "us", "them"], correct: "us", translation: "Bạn có thể giúp đỡ chị tôi và tôi được không?" },
+
+            // Subject Pronouns
+            { sentence: "____ am in the yellow bus.", options: ["We", "He", "I", "They"], correct: "I", translation: "Tôi đang ở trên chiếc xe buýt màu vàng." },
+            { sentence: "____ are at the football match.", options: ["I", "It", "We", "He"], correct: "We", translation: "Chúng tôi đang ở trận đấu bóng đá." },
+            { sentence: "____ are ten and eleven years old.", options: ["They", "He", "You", "She"], correct: "They", translation: "Họ mười và mười một tuổi." },
+            { sentence: "____ is in my mum's cupboard.", options: ["They", "You", "It", "We"], correct: "It", translation: "Nó đang ở trong tủ của mẹ tôi." },
+            { sentence: "____ am a good football player.", options: ["He", "I", "It", "She"], correct: "I", translation: "Tôi là một cầu thủ bóng đá giỏi." },
+            { sentence: "____ is a nice girl.", options: ["You", "She", "They", "We"], correct: "She", translation: "Cô ấy là một cô gái tốt bụng." },
+            { sentence: "____ is afraid of mice.", options: ["We", "He", "They", "I"], correct: "He", translation: "Cậu ấy sợ chuột." },
+            { sentence: "____ is a wonderful movie.", options: ["It", "I", "They", "We"], correct: "It", translation: "Đó là một bộ phim tuyệt vời." },
+            { sentence: "____ are standing on my foot!", options: ["She", "They", "You", "He"], correct: "You", translation: "Bạn đang đứng giẫm lên chân tôi đấy!" },
+            { sentence: "____ am hungry and thirsty.", options: ["I", "He", "They", "We"], correct: "I", translation: "Tôi đang đói và khát." },
+            { sentence: "____ is very hot today.", options: ["It", "We", "I", "They"], correct: "It", translation: "Hôm nay trời rất nóng." },
+            { sentence: "____ are in the restaurant.", options: ["We", "She", "He", "It"], correct: "We", translation: "Chúng tôi đang ở trong nhà hàng." },
+            { sentence: "____ is too fat to play tennis.", options: ["I", "He", "They", "We"], correct: "He", translation: "Cậu ấy quá béo để chơi tennis." }
+        ];
+
+        // --- GAME VARIABLES ---
+        let gameMode = 'vocab'; // 'vocab' or 'grammar'
+        let questionsPool = []; // Active list of questions
+        let reviewQueue = []; // Holds items answered incorrectly
+        let currentIndex = 0;
+        let isReviewPhase = false;
+        
+        // Scoring and Stats
+        let score = 0;
+        let originalRoundLength = 0;
+        let firstTryCorrectAnswersCount = 0;
+        let totalReviewInteractions = 0;
+
+        // Current Vocab Input state
+        let vocabUserInput = []; // Array of { id, char } from letterPool
+        let shuffledPool = []; // Shuffled letter items { id, char }
+
+        // --- GAME FLOW LOGIC ---
+
+        function goHome() {
+            document.getElementById('dashboard').style.display = 'flex';
+            document.getElementById('play-zone').style.display = 'none';
+            document.getElementById('victory-zone').style.display = 'none';
+            document.getElementById('feedback-panel').style.display = 'none';
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        function startGame(mode) {
+            gameMode = mode;
+            score = 0;
+            currentIndex = 0;
+            isReviewPhase = false;
+            reviewQueue = [];
+            firstTryCorrectAnswersCount = 0;
+            totalReviewInteractions = 0;
+
+            document.getElementById('hud-score').innerText = score;
+
+            // Prep data based on selected mode
+            let sourceList = mode === 'vocab' ? vocabQuestionsList : grammarQuestionsList;
+            
+            // Shuffle original array to offer variations
+            questionsPool = shuffle([...sourceList]);
+            originalRoundLength = questionsPool.length;
+
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('victory-zone').style.display = 'none';
+            document.getElementById('play-zone').style.display = 'block';
+
+            const modeLabel = document.getElementById('current-mode-label');
+            modeLabel.innerText = mode === 'vocab' ? '🍎 Học Từ Vựng' : '✍️ Luyện Ngữ Pháp';
+
+            const reviewTag = document.getElementById('review-tag');
+            reviewTag.className = "tag normal";
+            reviewTag.innerText = "Lượt chơi chính";
+
+            // Load first question
+            loadQuestion();
+        }
+
+        function restartCurrentGame() {
+            startGame(gameMode);
+        }
+
+        function loadQuestion() {
+            // Hide feedback panel
+            document.getElementById('feedback-panel').style.display = 'none';
+            
+            // Update progress bar
+            const totalRemaining = questionsPool.length;
+            const progressPercent = ((originalRoundLength - totalRemaining + currentIndex) / originalRoundLength) * 100;
+            document.getElementById('progress-fill').style.style = `width: ${Math.min(100, Math.max(0, progressPercent))}%`;
+            document.getElementById('progress-fill').style.width = `${Math.min(100, Math.max(0, progressPercent))}%`;
+
+            // Reset UI sections
+            document.getElementById('vocab-section').style.display = 'none';
+            document.getElementById('grammar-section').style.display = 'none';
+
+            if (gameMode === 'vocab') {
+                setupVocabQuestion();
+            } else {
+                setupGrammarQuestion();
+            }
+        }
+
+        // --- VOCABULARY QUESTION BUILDING ---
+        function setupVocabQuestion() {
+            document.getElementById('vocab-section').style.display = 'block';
+            
+            const currentItem = questionsPool[currentIndex];
+            
+            // Render basic info
+            document.getElementById('vocab-meaning').innerText = currentItem.vietnamese;
+            document.getElementById('vocab-category-tag').innerText = currentItem.category;
+            document.getElementById('vocab-pron-hint').innerText = `Cách đọc chuẩn: ${currentItem.pron}`;
+
+            // Handle Hint button reset
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.innerText = "Gợi ý 💡";
+
+            // Set up spelling system
+            const englishWord = currentItem.english;
+            vocabUserInput = Array(englishWord.length).fill(null);
+
+            // Shuffling word letters with custom id identifiers
+            let tempLetters = englishWord.split('').map((char, index) => {
+                return { id: index, char: char };
+            });
+            shuffledPool = shuffle([...tempLetters]);
+
+            renderSpellingSlots();
+            renderLetterPool();
+        }
+
+        function renderSpellingSlots() {
+            const container = document.getElementById('spelling-slots');
+            container.innerHTML = '';
+
+            vocabUserInput.forEach((item, index) => {
+                const slot = document.createElement('div');
+                slot.className = 'slot';
+                if (item !== null) {
+                    slot.className = 'slot filled';
+                    slot.innerText = item.char;
+                    // Clicking slot returns it to pool
+                    slot.onclick = () => removeLetterFromSlot(index);
+                }
+                container.appendChild(slot);
+            });
+        }
+
+        function renderLetterPool() {
+            const container = document.getElementById('letter-pool');
+            container.innerHTML = '';
+
+            shuffledPool.forEach(item => {
+                const tile = document.createElement('div');
+                tile.className = 'letter-tile';
+                tile.innerText = item.char;
+
+                // Check if this specific tile ID is currently placed in a slot
+                const isUsed = vocabUserInput.some(slotItem => slotItem && slotItem.id === item.id);
+                if (isUsed) {
+                    tile.classList.add('used');
+                } else {
+                    tile.onclick = () => addLetterToSlots(item);
+                }
+                container.appendChild(tile);
+            });
+        }
+
+        function addLetterToSlots(letterItem) {
+            // Find first empty slot
+            const emptyIdx = vocabUserInput.indexOf(null);
+            if (emptyIdx !== -1) {
+                vocabUserInput[emptyIdx] = letterItem;
+                renderSpellingSlots();
+                renderLetterPool();
+            }
+        }
+
+        function removeLetterFromSlot(index) {
+            vocabUserInput[index] = null;
+            renderSpellingSlots();
+            renderLetterPool();
+        }
+
+        function clearSpellInput() {
+            vocabUserInput = Array(vocabUserInput.length).fill(null);
+            renderSpellingSlots();
+            renderLetterPool();
+        }
+
+        function useHint() {
+            const currentItem = questionsPool[currentIndex];
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.innerText = `💡: ${currentItem.hint}`;
+            hintBtn.disabled = true;
+        }
+
+        function submitSpellAnswer() {
+            const currentItem = questionsPool[currentIndex];
+            const typedWord = vocabUserInput.map(item => item ? item.char : '').join('');
+
+            // Shake target section wrapper if spelling is incomplete
+            if (typedWord.length < currentItem.english.length) {
+                const vocabBox = document.getElementById('vocab-section');
+                vocabBox.classList.add('shake-element');
+                playAudioTone('error');
+                setTimeout(() => vocabBox.classList.remove('shake-element'), 500);
+                return;
+            }
+
+            const isCorrect = typedWord.toLowerCase() === currentItem.english.toLowerCase();
+            showFeedback(isCorrect, currentItem.english, currentItem.vietnamese);
+        }
+
+        // --- GRAMMAR QUESTION BUILDING ---
+        function setupGrammarQuestion() {
+            document.getElementById('grammar-section').style.display = 'block';
+
+            const currentItem = questionsPool[currentIndex];
+            
+            // Format sentence displaying the blank
+            document.getElementById('grammar-sentence').innerHTML = currentItem.sentence.replace('________', '<span class="blank-space" id="grammar-blank">____</span>').replace('____', '<span class="blank-space" id="grammar-blank">____</span>');
+            document.getElementById('grammar-translation').innerText = currentItem.translation;
+
+            // Generate options cards
+            const optionsContainer = document.getElementById('options-grid');
+            optionsContainer.innerHTML = '';
+
+            const prefixes = ['A', 'B', 'C', 'D'];
+            currentItem.options.forEach((opt, idx) => {
+                const optionCard = document.createElement('div');
+                optionCard.className = 'option-card';
+                optionCard.innerHTML = `
+                    <div class="option-badge">${prefixes[idx]}</div>
+                    <div class="option-text">${opt}</div>
+                `;
+                optionCard.onclick = () => submitGrammarAnswer(opt, optionCard);
+                optionsContainer.appendChild(optionCard);
+            });
+        }
+
+        function submitGrammarAnswer(selectedOption, selectedCard) {
+            const currentItem = questionsPool[currentIndex];
+            const isCorrect = selectedOption.toLowerCase() === currentItem.correct.toLowerCase();
+
+            // Disable all cards to prevent double clicks
+            const cards = document.querySelectorAll('.option-card');
+            cards.forEach(c => c.classList.add('disabled'));
+
+            // Color coding
+            if (isCorrect) {
+                selectedCard.classList.add('correct');
+                // Temporarily fill the blank with correct answer
+                document.getElementById('grammar-blank').innerText = currentItem.correct;
+                document.getElementById('grammar-blank').style.color = 'var(--success)';
+                document.getElementById('grammar-blank').style.borderBottomColor = 'var(--success)';
+            } else {
+                selectedCard.classList.add('wrong');
+                // Find correct card and highlight green
+                cards.forEach(c => {
+                    if (c.querySelector('.option-text').innerText.toLowerCase() === currentItem.correct.toLowerCase()) {
+                        c.classList.add('correct');
+                    }
+                });
+            }
+
+            // Create pronunciation text for complete sentence
+            const sentenceToSpeak = currentItem.sentence.replace('________', currentItem.correct).replace('____', currentItem.correct);
+
+            showFeedback(isCorrect, sentenceToSpeak, currentItem.translation);
+        }
+
+        // --- FEEDBACK PANEL ---
+        function showFeedback(isCorrect, speechText, vnTranslation) {
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+            const pronounceCtrl = document.getElementById('pronounce-control');
+            const btnPronounce = document.getElementById('btn-pronounce');
+
+            // Block and hide interactive control panel of Vocab Spell
+            if (gameMode === 'vocab') {
+                document.querySelector('#vocab-section .control-panel').style.opacity = '0.3';
+                document.querySelector('#vocab-section .control-panel').style.pointerEvents = 'none';
+            }
+
+            feedbackPanel.style.display = 'block';
+
+            if (isCorrect) {
+                playAudioTone('success');
+                launchConfettiEffect();
+                
+                feedbackPanel.className = 'feedback-overlay correct-banner';
+                feedbackTitle.innerHTML = '🎉 Chính xác! Tuyệt vời!';
+                
+                if (gameMode === 'vocab') {
+                    feedbackText.innerText = `${speechText} : ${vnTranslation}`;
+                } else {
+                    feedbackText.innerText = `${speechText}`;
+                }
+
+                // Autoplay standard high-quality English pronunciation
+                speakWord(speechText);
+
+                // Offer repeat pronunciation button
+                pronounceCtrl.style.display = 'block';
+                btnPronounce.onclick = () => speakWord(speechText);
+
+                // Increment score
+                if (!isReviewPhase) {
+                    score += 10;
+                    document.getElementById('hud-score').innerText = score;
+                }
+            } else {
+                playAudioTone('error');
+                feedbackPanel.className = 'feedback-overlay wrong-banner';
+                feedbackTitle.innerHTML = '💪 Chưa chính xác rồi!';
+                
+                // Construct beautiful correction hint text
+                if (gameMode === 'vocab') {
+                    feedbackText.innerHTML = `Đáp án đúng là: <strong style="text-transform:uppercase;">${speechText}</strong> (${vnTranslation})`;
+                } else {
+                    const correctSentence = questionsPool[currentIndex].sentence.replace('________', speechText).replace('____', speechText);
+                    feedbackText.innerHTML = `Lựa chọn đúng là: <strong>${speechText}</strong><br><small style="color:#7f8c8d;">"${correctSentence}"</small>`;
+                }
+
+                // Do not read wrong questions out loud (as requested: "Nếu sai, bỏ qua")
+                pronounceCtrl.style.display = 'none';
+
+                // Add to review Queue
+                reviewQueue.push(questionsPool[currentIndex]);
+                
+                if (isReviewPhase) {
+                    totalReviewInteractions++;
+                }
+            }
+        }
+
+        function nextQuestion() {
+            // Restore spell controls opacity
+            if (gameMode === 'vocab') {
+                document.querySelector('#vocab-section .control-panel').style.opacity = '1';
+                document.querySelector('#vocab-section .control-panel').style.pointerEvents = 'auto';
+            }
+
+            // Clean up voices
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+            // Check if we are done with the first try
+            if (!isReviewPhase && reviewQueue.includes(questionsPool[currentIndex]) === false) {
+                firstTryCorrectAnswersCount++;
+            }
+
+            currentIndex++;
+
+            if (currentIndex >= questionsPool.length) {
+                // End of loop reached, check if we have failed questions to review
+                if (reviewQueue.length > 0) {
+                    showReviewOverlay();
+                } else {
+                    // Success! No failures remaining
+                    endGame();
+                }
+            } else {
+                loadQuestion();
+            }
+        }
+
+        // --- SPACED REPETITION REVIEW STATE ---
+        function showReviewOverlay() {
+            document.getElementById('review-modal-overlay').style.display = 'flex';
+        }
+
+        function closeReviewModal() {
+            document.getElementById('review-modal-overlay').style.display = 'none';
+            
+            // Re-feed failed questions back as active list
+            questionsPool = [...reviewQueue];
+            reviewQueue = [];
+            currentIndex = 0;
+            isReviewPhase = true;
+
+            // Update UI Review status
+            const reviewTag = document.getElementById('review-tag');
+            reviewTag.className = "tag review";
+            reviewTag.innerText = "Lượt ôn tập 🔄";
+
+            loadQuestion();
+        }
+
+        function endGame() {
+            document.getElementById('play-zone').style.display = 'none';
+            document.getElementById('victory-zone').style.display = 'block';
+            playAudioTone('complete');
+
+            // Score Calculations
+            const accuracy = Math.round((firstTryCorrectAnswersCount / originalRoundLength) * 100);
+            document.getElementById('stat-accuracy').innerText = `${accuracy}%`;
+            document.getElementById('stat-correct').innerText = `${firstTryCorrectAnswersCount} / ${originalRoundLength}`;
+            document.getElementById('stat-reviews').innerText = totalReviewInteractions + (originalRoundLength - firstTryCorrectAnswersCount);
+
+            // Adaptive encouragement message
+            const title = document.getElementById('victory-title');
+            const desc = document.getElementById('victory-desc');
+            if (accuracy === 100) {
+                title.innerText = "🌟 Thiên Tài Tiếng Anh! 🌟";
+                desc.innerText = "Bạn đã hoàn thành xuất sắc tất cả câu hỏi ngay lần đầu tiên! Hãy tiếp tục phát huy khả năng thiên bẩm này nhé.";
+            } else if (accuracy >= 70) {
+                title.innerText = "🎉 Tuyệt Vời Quá Bé Ơi! 🎉";
+                desc.innerText = "Bạn đã học rất tốt và sửa chữa mọi câu sai sót một cách cực kỳ thông minh. Thật tự hào về bạn!";
+            } else {
+                title.innerText = "💪 Nỗ Lực Rất Đáng Khen! 💪";
+                desc.innerText = "Mặc dù gặp một vài thử thách, bạn đã kiên trì ôn luyện và hoàn thành bài học. Đó là cách những người giỏi nhất học tập!";
+            }
+        }
+
+        // --- HELPER UTILS ---
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        // --- PHYSICAL KEYBOARD ACCESS FOR SCRAMBLE ---
+        window.addEventListener('keydown', (e) => {
+            if (gameMode === 'vocab' && document.getElementById('vocab-section').style.display === 'block') {
+                const key = e.key.toLowerCase();
+                
+                if (key === 'backspace') {
+                    // Remove last filled slot
+                    const lastFilledIdx = vocabUserInput.map(item => item !== null).lastIndexOf(true);
+                    if (lastFilledIdx !== -1) {
+                        removeLetterFromSlot(lastFilledIdx);
+                    }
+                    return;
+                }
+
+                if (key === 'enter') {
+                    submitSpellAnswer();
+                    return;
+                }
+
+                // Check if key exists in active pool
+                if (/^[a-z]$/.test(key)) {
+                    // Find an unselected tile with this letter
+                    const unusedTile = shuffledPool.find(item => {
+                        const letterMatched = item.char.toLowerCase() === key;
+                        const isUsed = vocabUserInput.some(slotItem => slotItem && slotItem.id === item.id);
+                        return letterMatched && !isUsed;
+                    });
+
+                    if (unusedTile) {
+                        addLetterToSlots(unusedTile);
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
